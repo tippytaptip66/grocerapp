@@ -1,0 +1,45 @@
+CREATE DATABASE grocerapp;
+USE DATABASE grocerapp;
+CREATE TABLE  users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    cashier_name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+);
+CREATE TABLE  transactions (
+    transaction_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    cashier_name VARCHAR(100) NOT NULL,
+    transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    subtotal DECIMAL(10, 2) NOT NULL,
+    vat_amount DECIMAL(10, 2) DEFAULT 0.00,
+    discount_amount DECIMAL(10, 2) DEFAULT 0.00,
+    total_amount DECIMAL(10, 2) NOT NULL,
+    payment_received DECIMAL(10, 2) NOT NULL,
+    change_amount DECIMAL(10, 2) NOT NULL,
+    customer_type ENUM('Regular', 'Senior Citizen', 'PWD') DEFAULT 'Regular',
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+CREATE TABLE  transaction_items (
+    item_id INT AUTO_INCREMENT PRIMARY KEY,
+    transaction_id INT NOT NULL,
+    item_name VARCHAR(100) NOT NULL,
+    item_price DECIMAL(10, 2) NOT NULL,
+    quantity INT NOT NULL,
+    item_total DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (transaction_id) REFERENCES transactions(transaction_id)
+);
+CREATE TABLE  sales_summary (
+    summary_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    cashier_name VARCHAR(100) NOT NULL,
+    summary_date DATE NOT NULL,
+    total_orders INT DEFAULT 0,
+    total_subtotal DECIMAL(10, 2) DEFAULT 0.00,
+    total_vat DECIMAL(10, 2) DEFAULT 0.00,
+    total_discounts DECIMAL(10, 2) DEFAULT 0.00,
+    total_sales DECIMAL(10, 2) DEFAULT 0.00,
+    login_time TIMESTAMP,
+    logout_time TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
